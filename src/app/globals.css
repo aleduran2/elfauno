@@ -1,0 +1,175 @@
+/* src/app/globals.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* =====================
+   DESIGN TOKENS
+   ===================== */
+:root {
+  /* Brand — verde bosque cálido, natural, confiable */
+  --green-50:  #f0f7f2;
+  --green-100: #d4ecda;
+  --green-200: #a8d8b4;
+  --green-400: #52a96a;
+  --green-600: #2d7a44;
+  --green-700: #1f5a30;
+  --green-800: #144022;
+  --green-900: #0a2813;
+
+  /* Warm neutral — arena / crema */
+  --sand-50:  #faf7f2;
+  --sand-100: #f2ece0;
+  --sand-200: #e3d5be;
+  --sand-400: #b89d78;
+  --sand-600: #7a6248;
+
+  /* Urgencias accent — naranja cálido */
+  --amber-400: #e8a030;
+  --amber-600: #b87820;
+  --amber-50:  #fef6e4;
+
+  /* Neutros */
+  --gray-50:  #f7f7f6;
+  --gray-100: #ebebea;
+  --gray-300: #c8c8c6;
+  --gray-500: #888886;
+  --gray-700: #444442;
+  --gray-900: #1a1a18;
+
+  /* Semánticos */
+  --color-bg:          var(--sand-50);
+  --color-bg-alt:      var(--green-50);
+  --color-surface:     #ffffff;
+  --color-text:        var(--gray-900);
+  --color-text-muted:  var(--gray-500);
+  --color-text-light:  var(--gray-300);
+  --color-brand:       var(--green-600);
+  --color-brand-light: var(--green-400);
+  --color-accent:      var(--amber-400);
+  --color-border:      var(--sand-200);
+  --color-border-soft: var(--sand-100);
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Espaciado */
+  --section-pad: clamp(4rem, 8vw, 7rem);
+  --container:   1200px;
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   32px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+
+  /* Transiciones */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 220ms;
+}
+
+/* =====================
+   RESET & BASE
+   ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol { list-style: none; }
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* =====================
+   UTILIDADES GLOBALES
+   ===================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section--dark {
+  background-color: var(--green-800);
+  color: white;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible accesible */
+:focus-visible {
+  outline: 3px solid var(--green-400);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Scroll margin para anclas con nav fija */
+[id] {
+  scroll-margin-top: 80px;
+}
